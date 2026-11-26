@@ -28,10 +28,11 @@ def enregistrer(nom):
 # ============================ A) INFLUENCE DU PAS ============================
 plt.figure(figsize=(6, 4))
 for pas in [0.01, 0.1, 0.5, 10, 100]:
-    erreurs = [entropie_croisee(W, X_train, Y_train) for W in suivre(X_train, Y_train, pas, 300, taille_bloc=1)]
+    historique = suivre(X_train, Y_train, pas, 300, taille_bloc=1)
+    erreurs = [entropie_croisee(W, X_train, Y_train) for W in historique]
     plt.plot(range(1, 301), erreurs, label='pas = ' + str(pas))
-    print('A) pas', pas, ': entropie croisee apres 300 iterations =', round(erreurs[-1], 3))
-plt.axhline(10, color='gray', linestyle=':')                  # erreur de depart (10 bits)
+    print('A) pas', pas, ': entropie croisee apres 300 iterations =', round(erreurs[-1], 4), '| taux de test', round(taux_reussite(historique[-1], X_test, y_test), 4))
+plt.axhline(np.log(10), color='gray', linestyle=':')         # erreur de depart : ln 10 (les 10 chiffres a 1/10)
 plt.yscale('log'), plt.xlabel('iterations'), plt.ylabel('entropie croisee (entrainement)')
 plt.title('Influence du pas'), plt.legend()
 enregistrer('4_pas')
@@ -47,7 +48,7 @@ print('B) a 15000 iterations : train', round(ce_train[-1], 3), '| test', round(c
 plt.figure(figsize=(6, 4))
 plt.plot(iterations, ce_train, label='entrainement'), plt.plot(iterations, ce_test, label='test')
 plt.axvline(iterations[meilleur], color='gray', linestyle=':')
-plt.xscale('log'), plt.xlabel('iterations'), plt.ylabel('entropie croisee (bits par image)')
+plt.xscale('log'), plt.xlabel('iterations'), plt.ylabel('entropie croisee (par image)')
 plt.title('Entrainement contre test'), plt.legend()
 enregistrer('5_train_test')
 
