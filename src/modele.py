@@ -1,5 +1,5 @@
 # Fonctions communes du projet : preparation des donnees + regression logistique multi-classes.
-# Modele "un contre tous" : 10 modeles logistiques du cours 4 (un par chiffre), entraines ensemble.
+# Modele du cours 5 : 10 sommes ponderees (une par chiffre), puis softmax qui donne une loi de proba sur les 10 chiffres.
 import numpy as np                                        # calculs sur les tableaux
 from sklearn.datasets import load_digits                  # les 1797 images 8 x 8
 from sklearn.model_selection import train_test_split      # decoupage entrainement / test
@@ -31,21 +31,21 @@ def classes_en_colonnes(y):
 
 # ----------------------------- MODELE -----------------------------
 
-def sigmoide(z):
-    return 1 / (1 + np.exp(-np.clip(z, -30, 30)))         # sigma(z), entre 0 et 1 (cours 4) ; clip evite exp(enorme) et log(0)
+def softmax(Z):
+    E = np.exp(Z - Z.max(axis=1, keepdims=True))          # exp de chaque logit (on enleve le max : meme resultat, pas d'exp(enorme))
+    return E / E.sum(axis=1, keepdims=True)               # chaque ligne fait 1 : une loi de proba sur les 10 chiffres (cours 5)
 
 
 def probas(W, X):
-    return sigmoide(X @ W.T)                              # case (i, k) : proba que l'image i soit le chiffre k
+    return softmax(X @ W.T)                               # case (i, k) : proba que l'image i soit le chiffre k
 
 
 def entropie_croisee(W, X, Y):
-    P = probas(W, X)
-    return np.sum(-Y * np.log2(P) - (1 - Y) * np.log2(1 - P)) / len(X)   # fonction d'erreur du cours 4, en bits par image
+    return -np.sum(Y * np.log(probas(W, X) + 1e-15)) / len(X)   # cours 5 : -ln(proba de la bonne classe), moyenne par image
 
 
 def gradient(W, X, Y, lam=0):
-    G = (probas(W, X) - Y).T @ X / len(X)                 # formule du TD4 ex. 5 : somme des x_i (pi_i - y_i), pour les 10 chiffres
+    G = (probas(W, X) - Y).T @ X / len(X)                 # cours 5 : (prediction - realite) x entree, pour les 10 chiffres
     G[:, 1:] += 2 * lam * W[:, 1:]                        # penalite ridge lam * ||W||^2 (cours 3), pas sur le biais
     return G
 
