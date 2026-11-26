@@ -4,7 +4,6 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.linear_model import LogisticRegression       # la regression logistique de scikit-learn
-from sklearn.multiclass import OneVsRestClassifier        # pour demander a scikit-learn le meme modele "un contre tous"
 from sklearn.metrics import confusion_matrix              # tableau vrai chiffre / chiffre predit
 from modele import *
 
@@ -40,21 +39,19 @@ print('Entrainement :', X_train.shape, '| Test :', X_test.shape)
 
 # ============================ 2) FROM SCRATCH ============================
 W_depart = np.zeros((10, 65))                             # 10 chiffres x (64 pixels + 1 biais) = 650 parametres
-print('Entropie croisee au depart :', round(entropie_croisee(W_depart, X_train, Y_train), 3), 'bits par image')
+print('Entropie croisee au depart :', round(entropie_croisee(W_depart, X_train, Y_train), 3), 'par image (ln 10 = 2.303)')
 W = entrainer(X_train, Y_train, pas=0.5, nb_iterations=1000)   # >>> notre descente de gradient
-print('Entropie croisee a la fin  :', round(entropie_croisee(W, X_train, Y_train), 3), 'bits par image')
+print('Entropie croisee a la fin  :', round(entropie_croisee(W, X_train, Y_train), 3), 'par image')
 predit_scratch = predire(W, X_test)
 
 # ============================ 3) SCIKIT-LEARN ============================
 # memes donnees (sans la colonne de 1 : scikit-learn gere le biais tout seul)
-sk = LogisticRegression(max_iter=5000).fit(X_train[:, 1:], y_train)                            # reglage par defaut
-sk_uct = OneVsRestClassifier(LogisticRegression(max_iter=5000)).fit(X_train[:, 1:], y_train)   # "un contre tous", comme nous
+sk = LogisticRegression(max_iter=5000).fit(X_train[:, 1:], y_train)      # reglage par defaut : softmax aussi, avec une petite penalite ridge
 
 # ============================ 4) COMPARAISON ============================
 print('\nTaux de reussite          entrainement    test')
 print('from scratch                 %.4f      %.4f' % (taux_reussite(W, X_train, y_train), taux_reussite(W, X_test, y_test)))
 print('scikit-learn (defaut)        %.4f      %.4f' % (sk.score(X_train[:, 1:], y_train), sk.score(X_test[:, 1:], y_test)))
-print('scikit-learn (un contre tous) %.4f     %.4f' % (sk_uct.score(X_train[:, 1:], y_train), sk_uct.score(X_test[:, 1:], y_test)))
 print('Images de test ou from scratch et scikit-learn repondent pareil : %.4f' % np.mean(predit_scratch == sk.predict(X_test[:, 1:])))
 print('Images de test mal classees : from scratch', np.sum(predit_scratch != y_test), '| scikit-learn', np.sum(sk.predict(X_test[:, 1:]) != y_test), 'sur', len(y_test))
 
