@@ -23,7 +23,7 @@ def tracer_confusion(y_vrai, y_predit, titre, fichier):
     plt.savefig(fichier, dpi=150, bbox_inches='tight')
 
 
-# ============================ 1) DONNEES ============================
+# 1) DONNEES
 print('Images :', digits.data.shape, '| pixels de', digits.data.min(), 'a', digits.data.max())
 
 plt.figure(figsize=(10, 1.5))                             # figure 1 : un exemple de chaque chiffre
@@ -37,18 +37,18 @@ X_train, X_test = standardiser(brut_train, brut_test)     # standardisation + co
 Y_train = classes_en_colonnes(y_train)                    # matrice (N, 10) de 0 et de 1
 print('Entrainement :', X_train.shape, '| Test :', X_test.shape)
 
-# ============================ 2) FROM SCRATCH ============================
+# 2) FROM SCRATCH
 W_depart = np.zeros((10, 65))                             # 10 chiffres x (64 pixels + 1 biais) = 650 parametres
 print('Entropie croisee au depart :', round(entropie_croisee(W_depart, X_train, Y_train), 3), 'par image (ln 10 = 2.303)')
 W = entrainer(X_train, Y_train, pas=0.5, nb_iterations=1000)   # >>> notre descente de gradient
 print('Entropie croisee a la fin  :', round(entropie_croisee(W, X_train, Y_train), 3), 'par image')
 predit_scratch = predire(W, X_test)
 
-# ============================ 3) SCIKIT-LEARN ============================
+# 3) SCIKIT-LEARN
 # memes donnees (sans la colonne de 1 : scikit-learn gere le biais tout seul)
 sk = LogisticRegression(max_iter=5000).fit(X_train[:, 1:], y_train)      # reglage par defaut : softmax aussi, avec une petite penalite ridge
 
-# ============================ 4) COMPARAISON ============================
+# 4) COMPARAISON
 print('\nTaux de reussite          entrainement    test')
 print('from scratch                 %.4f      %.4f' % (taux_reussite(W, X_train, y_train), taux_reussite(W, X_test, y_test)))
 print('scikit-learn (defaut)        %.4f      %.4f' % (sk.score(X_train[:, 1:], y_train), sk.score(X_test[:, 1:], y_test)))
