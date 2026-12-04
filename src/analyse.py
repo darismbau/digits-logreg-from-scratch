@@ -1,5 +1,11 @@
-# PROJET, travail attendu 3 et 4 : analyse des resultats (parametres, coefficients, erreurs) et regularisation.
-# Lancer depuis la racine du depot : python src/analyse.py   (une figure par question, enregistree dans figures/)
+# Projet de mathematiques pour les data sciences (ENSISA, 2A IR, J. Dion, 2026-2027)
+# Auteurs : Daris MBAU, Yan THENLOT, Loic CLAUDE
+#
+# analyse.py : l'analyse des resultats (travail attendu 3 et 4), en 8 etudes :
+# A) le pas, B) le nombre d'iterations (surapprentissage), C) la standardisation, D) les poids appris,
+# E) les erreurs, F) la regularisation ridge, G) le nombre d'images, H) l'effet du decoupage.
+# Chaque etude affiche ses chiffres et enregistre une figure dans figures/.
+# A lancer apres projet.py (il lit W.npy) : python src/analyse.py
 import os
 import numpy as np
 import matplotlib.pyplot as plt

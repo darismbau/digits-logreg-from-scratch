@@ -1,4 +1,8 @@
-# La classe GradientDescent du TD1 (version corrigee par le prof), utilisee telle quelle.
+# Projet de mathematiques pour les data sciences (ENSISA, 2A IR, J. Dion, 2026-2027)
+# Auteurs du projet : Daris MBAU, Yan THENLOT, Loic CLAUDE
+#
+# my_descent.py : la classe GradientDescent du TD1, fournie par le prof (version corrigee),
+# utilisee telle quelle pour l'apprentissage de notre modele.
 import numpy as np
 
 

@@ -1,5 +1,11 @@
-# Fonctions communes du projet : preparation des donnees + regression logistique multi-classes.
-# Modele du cours 5 : 10 sommes ponderees (une par chiffre), puis softmax qui donne une loi de proba sur les 10 chiffres.
+# Projet de mathematiques pour les data sciences (ENSISA, 2A IR, J. Dion, 2026-2027)
+# Auteurs : Daris MBAU, Yan THENLOT, Loic CLAUDE
+#
+# modele.py : les fonctions communes, utilisees par les autres scripts.
+#  - les donnees : chargement des 1797 images, decoupage entrainement / test, standardisation, one-hot ;
+#  - le modele : regression logistique multi-classes (10 sommes ponderees puis softmax),
+#    son erreur (entropie croisee), son gradient, l'apprentissage par descente de gradient, la prediction.
+# Ce fichier ne se lance pas seul : les autres scripts l'importent.
 import numpy as np                                        # calculs sur les tableaux
 from sklearn.datasets import load_digits                  # les 1797 images 8 x 8
 from sklearn.model_selection import train_test_split      # decoupage entrainement / test

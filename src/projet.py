@@ -1,5 +1,11 @@
-# PROJET, travail attendu 1 et 2 : regression logistique multi-classes from scratch, puis comparaison avec scikit-learn.
-# Lancer depuis la racine du depot : python src/projet.py   (les figures sont enregistrees dans le dossier figures/)
+# Projet de mathematiques pour les data sciences (ENSISA, 2A IR, J. Dion, 2026-2027)
+# Auteurs : Daris MBAU, Yan THENLOT, Loic CLAUDE
+#
+# projet.py : le script principal (travail attendu 1 et 2).
+# On entraine notre modele from scratch, on entraine celui de scikit-learn sur les memes donnees,
+# puis on compare : taux de reussite sur le test et matrices de confusion.
+# Il cree aussi W.npy (les poids appris), utilise ensuite par analyse.py.
+# Lancer depuis la racine du dossier : python src/projet.py
 import os
 import numpy as np
 import matplotlib.pyplot as plt

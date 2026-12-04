@@ -1,7 +1,10 @@
-# COMPLEMENT (travail attendu 2 et 4) : deux comparaisons pour la soutenance.
-# A) notre softmax + la meme penalite ridge que scikit-learn : on retrouve ses poids.
-# B) l'autre facon de faire du multi-classes : "un contre tous" (10 sigmoides du cours 4).
-# Lancer depuis la racine du depot : python src/complement_comparaisons.py
+# Projet de mathematiques pour les data sciences (ENSISA, 2A IR, J. Dion, 2026-2027)
+# Auteurs : Daris MBAU, Yan THENLOT, Loic CLAUDE
+#
+# complement_comparaisons.py : deux comparaisons en complement.
+# A) notre modele avec la meme penalite ridge que scikit-learn : on retrouve presque ses poids.
+# B) l'autre facon de faire du multi-classes, "un contre tous" (10 sigmoides independantes).
+# Lancer depuis la racine du dossier : python src/complement_comparaisons.py
 import numpy as np
 from sklearn.linear_model import LogisticRegression
 from modele import *
