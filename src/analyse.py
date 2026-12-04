@@ -25,7 +25,7 @@ def enregistrer(nom):
     plt.savefig('figures/' + nom + '.png', dpi=150, bbox_inches='tight')
 
 
-# ============================ A) INFLUENCE DU PAS ============================
+# A) INFLUENCE DU PAS
 plt.figure(figsize=(6, 4))
 for pas in [0.01, 0.1, 0.5, 10, 100]:
     historique = suivre(X_train, Y_train, pas, 300, taille_bloc=1)
@@ -37,7 +37,7 @@ plt.yscale('log'), plt.xlabel('iterations'), plt.ylabel('entropie croisee (entra
 plt.title('Influence du pas'), plt.legend()
 enregistrer('4_pas')
 
-# ============================ B) NOMBRE D'ITERATIONS : ENTRAINEMENT CONTRE TEST ============================
+# B) NOMBRE D'ITERATIONS : ENTRAINEMENT CONTRE TEST
 historique = suivre(X_train, Y_train, 0.5, 300, taille_bloc=50)     # 15 000 iterations
 iterations = range(50, 15001, 50)
 ce_train = [entropie_croisee(W, X_train, Y_train) for W in historique]
@@ -59,7 +59,7 @@ plt.xscale('log'), plt.xlabel('iterations'), plt.ylabel('taux de reussite'), plt
 plt.title('Taux de reussite au fil des iterations'), plt.legend()
 enregistrer('6_taux_iterations')
 
-# ============================ C) AVEC OU SANS STANDARDISATION ============================
+# C) AVEC OU SANS STANDARDISATION
 B_train, B_test = ajouter_un(brut_train), ajouter_un(brut_test)     # pixels bruts de 0 a 16
 plt.figure(figsize=(6, 4))
 for nom, X, Xt, pas in [('standardise, pas 0.5', X_train, X_test, 0.5), ('brut, pas 0.5', B_train, B_test, 0.5), ('brut, pas 0.01', B_train, B_test, 0.01)]:
@@ -70,7 +70,7 @@ plt.yscale('log'), plt.xlabel('iterations'), plt.ylabel('entropie croisee (entra
 plt.title('Avec ou sans standardisation'), plt.legend()
 enregistrer('7_standardisation')
 
-# ============================ D) INTERPRETATION DES COEFFICIENTS ============================
+# D) INTERPRETATION DES COEFFICIENTS
 W = np.load('W.npy')                                      # les poids appris par projet.py
 plt.figure(figsize=(10, 4.4))
 for k in range(10):
@@ -80,7 +80,7 @@ for k in range(10):
 plt.suptitle('Poids appris (rouge : le pixel vote pour, bleu : contre)')
 enregistrer('8_coefficients')
 
-# ============================ E) LES ERREURS ============================
+# E) LES ERREURS
 P = probas(W, X_test)
 predit = predire(W, X_test)
 rates = np.where(predit != y_test)[0]                     # numeros des images de test mal classees
@@ -93,7 +93,7 @@ for n, i in enumerate(rates[:16]):
 plt.suptitle('Images de test mal classees')
 enregistrer('9_erreurs')
 
-# ============================ F) REGULARISATION RIDGE (facultatif) ============================
+# F) REGULARISATION RIDGE (facultatif)
 lambdas = [0, 0.0001, 0.001, 0.01, 0.1, 1]
 resultats = [entrainer(X_train, Y_train, 0.5, 5000, lam) for lam in lambdas]
 for lam, Wl in zip(lambdas, resultats):
@@ -106,7 +106,7 @@ plt.xticks(range(len(lambdas)), lambdas), plt.xlabel('lambda'), plt.ylabel('taux
 plt.title('Regularisation ridge (5000 iterations)'), plt.legend()
 enregistrer('10_ridge')
 
-# ============================ G) NOMBRE D'IMAGES D'ENTRAINEMENT ============================
+# G) NOMBRE D'IMAGES D'ENTRAINEMENT
 tailles = [50, 100, 200, 400, 800, len(X_train)]
 plt.figure(figsize=(6, 4))
 taux_train, taux_test = [], []
@@ -119,7 +119,7 @@ plt.xscale('log'), plt.xlabel("nombre d'images d'entrainement"), plt.ylabel('tau
 plt.title('Plus de donnees = meilleure generalisation'), plt.legend()
 enregistrer('11_taille')
 
-# ============================ H) EFFET DU DECOUPAGE ============================
+# H) EFFET DU DECOUPAGE
 scratch, sklearn = [], []
 for graine in range(20):                                  # 20 decoupages differents
     bt, bs, yt, ys = decouper(graine)
